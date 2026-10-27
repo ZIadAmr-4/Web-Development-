@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Movie Watchlist</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e8f6f3;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            background-color: white;
+            max-width: 450px;
+            margin: 30px auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #147d70;
+        }
+
+        input {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #b8dcd5;
+            border-radius: 5px;
+        }
+
+        button {
+            background-color: #147d70;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0d5c52;
+        }
+
+        .rating {
+            margin: 10px 0;
+        }
+
+        .star {
+            font-size: 28px;
+            color: #ccc;
+            cursor: pointer;
+        }
+
+        .star.selected {
+            color: #ffb400;
+        }
+
+        .movie {
+            background-color: #f1faf8;
+            padding: 12px;
+            margin-top: 15px;
+            border: 1px solid #cce8e1;
+            border-radius: 5px;
+        }
+
+        .movie h3 {
+            margin-top: 0;
+            color: #147d70;
+        }
+
+        .movie-rating {
+            color: #ffb400;
+            font-size: 20px;
+        }
+
+        .remove {
+            background-color: #d9534f;
+            margin-top: 10px;
+        }
+
+        .remove:hover {
+            background-color: #b52b27;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>🎬 My Movie Watchlist</h1>
+
+        <h3>Add a Movie</h3>
+
+        <input
+            type="text"
+            id="movieTitle"
+            placeholder="Enter movie title"
+        >
+
+        <p>Choose your rating:</p>
+
+        <div class="rating" id="rating">
+            <span class="star" data-value="1">★</span>
+            <span class="star" data-value="2">★</span>
+            <span class="star" data-value="3">★</span>
+            <span class="star" data-value="4">★</span>
+            <span class="star" data-value="5">★</span>
+        </div>
+
+        <button onclick="addMovie()">Add Movie</button>
+
+        <hr>
+
+        <h2>My Movies (<span id="count">0</span>)</h2>
+
+        <div id="movieList">
+            <p id="empty">No movies added yet.</p>
+        </div>
+    </div>
+
+    <script>
+        let movies = [];
+        let selectedRating = 0;
+
+        const stars = document.querySelectorAll(".star");
+
+        // Select a rating by clicking a star
+        stars.forEach(function(star) {
+            star.onclick = function() {
+                selectedRating = Number(star.dataset.value);
+
+                stars.forEach(function(s) {
+                    if (Number(s.dataset.value) <= selectedRating) {
+                        s.classList.add("selected");
+                    } else {
+                        s.classList.remove("selected");
+                    }
+                });
+            };
+        });
+
+        // Add a movie
+        function addMovie() {
+            const input = document.getElementById("movieTitle");
+            const title = input.value.trim();
+
+            if (title === "") {
+
+                return;
+            }
+
+            if (selectedRating === 0) {
+                alert("Please select a star rating!");
+                return;
+            }
+
+            const movie = {
+                id: Date.now(),
+                title: title,
+                rating: selectedRating
+            };
+
+            movies.push(movie);
+
+            input.value = "";
+            selectedRating = 0;
+
+            stars.forEach(function(star) {
+                star.classList.remove("selected");
+            });
+
+            displayMovies();
+        }
+
+        // Display all movies
+        function displayMovies() {
+            const list = document.getElementById("movieList");
+            list.innerHTML = "";
+
+            document.getElementById("count").textContent = movies.length;
+
+            if (movies.length === 0) {
+                list.innerHTML = "<p>No movies added yet.</p>";
+                return;
+            }
+
+            movies.forEach(function(movie) {
+                const div = document.createElement("div");
+                div.className = "movie";
+
+                const title = document.createElement("h3");
+                title.textContent = movie.title;
+
+                const rating = document.createElement("p");
+                rating.className = "movie-rating";
+                rating.textContent =
+                    "★".repeat(movie.rating) +
+                    "☆".repeat(5 - movie.rating) +
+                    " (" + movie.rating + "/5)";
+
+                const removeButton = document.createElement("button");
+                removeButton.textContent = "Remove";
+                removeButton.className = "remove";
+
+                removeButton.onclick = function() {
+                    movies = movies.filter(function(m) {
+                        return m.id !== movie.id;
+                    });
+
+                    displayMovies();
+                };
+
+                div.appendChild(title);
+                div.appendChild(rating);
+                div.appendChild(removeButton);
+
+                list.appendChild(div);
+            });
+        }
+
+        // Add a movie by pressing Enter
+        document.getElementById("movieTitle").addEventListener("keydown", function(e) {
+            if (e.key === "Enter") {
+                addMovie();
+            }
+        });
+    </script>
+
+</body>
+</html>

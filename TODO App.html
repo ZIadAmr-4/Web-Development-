@@ -118,7 +118,7 @@
         </div>
 
         <p style="font-size: 12px; color: gray;">
-            Tip: Double-click a todo to edit. Press Enter to save.
+          Double-click a todo to edit.
         </p>
 
         <ul id="taskList"></ul>
@@ -155,7 +155,7 @@
             displayTasks();
         }
 
-        // Add task by pressing Enter
+        
         document.getElementById("taskInput").addEventListener("keydown", function(e) {
             if (e.key === "Enter") {
                 addTask();
@@ -189,7 +189,7 @@
                     span.classList.add("completed");
                 }
 
-                // Double-click to edit
+             
                 span.ondblclick = function() {
                     let editInput = document.createElement("input");
                     editInput.type = "text";
@@ -198,7 +198,7 @@
                     span.replaceWith(editInput);
                     editInput.focus();
 
-                    // Save when Enter is pressed
+                    
                     editInput.onkeydown = function(e) {
                         if (e.key === "Enter") {
                             saveEdit();
@@ -239,7 +239,7 @@
                 list.appendChild(li);
             });
 
-            // Update remaining task count
+            
             let remaining = tasks.filter(function(task) {
                 return !task.completed;
             }).length;
@@ -248,7 +248,7 @@
                 remaining + (remaining === 1 ? " item left" : " items left");
         }
 
-        // Filter tasks
+        
         function filterTasks(filter, button) {
             currentFilter = filter;
 
@@ -261,7 +261,7 @@
             displayTasks();
         }
 
-        // Remove completed tasks
+        
         function clearCompleted() {
             tasks = tasks.filter(function(task) {
                 return !task.completed;
@@ -270,7 +270,7 @@
             displayTasks();
         }
 
-        // Remove all tasks
+        
         function clearAll() {
             tasks = [];
             displayTasks();
