@@ -130,7 +130,7 @@
 
         const stars = document.querySelectorAll(".star");
 
-        // Select a rating by clicking a star
+        
         stars.forEach(function(star) {
             star.onclick = function() {
                 selectedRating = Number(star.dataset.value);
@@ -145,13 +145,13 @@
             };
         });
 
-        // Add a movie
+        
         function addMovie() {
             const input = document.getElementById("movieTitle");
             const title = input.value.trim();
 
             if (title === "") {
-
+                alert("Please enter a movie title!");
                 return;
             }
 
@@ -178,7 +178,7 @@
             displayMovies();
         }
 
-        // Display all movies
+      
         function displayMovies() {
             const list = document.getElementById("movieList");
             list.innerHTML = "";
@@ -224,7 +224,7 @@
             });
         }
 
-        // Add a movie by pressing Enter
+  
         document.getElementById("movieTitle").addEventListener("keydown", function(e) {
             if (e.key === "Enter") {
                 addMovie();
