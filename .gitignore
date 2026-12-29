@@ -1,0 +1,5 @@
+node_modules/
+.env
+**/mini-twitter-backend/env
+dist/
+coverage/
